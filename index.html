@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WordArt</title>
+  </head>
+  <body>
+    <main class="app">
+      <p id="unsupported" class="notice body-s" hidden></p>
+
+      <label class="field">
+        <span class="body-s">Text</span>
+        <input id="text" class="input" type="text" value="WordArt" />
+      </label>
+
+      <div class="field">
+        <span class="body-s">Gallery</span>
+        <div id="gallery" class="gallery"></div>
+      </div>
+
+      <div class="row">
+        <label class="field grow">
+          <span class="body-s">Shape</span>
+          <select id="shape" class="select"></select>
+        </label>
+        <label class="field grow">
+          <span class="body-s">Style</span>
+          <select id="style" class="select"></select>
+        </label>
+      </div>
+
+      <div class="row">
+        <label class="field size">
+          <span class="body-s">Font size</span>
+          <input id="font-size" class="input" type="number" min="4" max="400" value="48" />
+        </label>
+        <label id="offset-field" class="field grow">
+          <span class="body-s">Start offset <span id="offset-value"></span></span>
+          <input id="start-offset" type="range" min="0" max="1" step="0.01" value="0" />
+        </label>
+        <label id="flip-field" class="checkbox body-s">
+          <input id="flip" type="checkbox" />
+          Flip
+        </label>
+      </div>
+
+      <div id="preview" class="preview"></div>
+      <p id="error" class="error body-s" hidden></p>
+
+      <div class="row actions">
+        <button id="insert" type="button" data-appearance="primary">Insert</button>
+        <button id="apply" type="button" data-appearance="secondary">Apply to selection</button>
+        <button id="flat" type="button" data-appearance="secondary">Make flat</button>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

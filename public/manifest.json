@@ -1,0 +1,8 @@
+{
+  "name": "WordArt",
+  "description": "Text effects on curves and envelopes, WordArt style",
+  "version": 2,
+  "code": "plugin.js",
+  "icon": "icon.png",
+  "permissions": ["content:read", "content:write"]
+}

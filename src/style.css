@@ -1,0 +1,109 @@
+@import '@penpot/plugin-styles/styles.css';
+
+html,
+body {
+  margin: 0;
+  background: var(--background-primary);
+  color: var(--foreground-primary);
+}
+
+.app {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.field[hidden],
+.checkbox[hidden] {
+  display: none;
+}
+
+.grow {
+  flex: 1;
+}
+
+.size {
+  width: 80px;
+}
+
+.row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 8px;
+}
+
+.notice {
+  margin: 0;
+  padding: 8px;
+  border-radius: 4px;
+  background: var(--background-tertiary);
+  color: var(--warning-500, #fe4811);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  padding: 4px;
+  border: 1px solid var(--background-quaternary);
+  border-radius: 4px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.tile:hover,
+.tile.active {
+  border-color: var(--accent-primary);
+  outline: 1px solid var(--accent-primary);
+}
+
+.tile svg,
+.preview svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.preview {
+  height: 120px;
+  padding: 8px;
+  border: 1px solid var(--background-quaternary);
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+.error {
+  margin: 0;
+  color: var(--error-500, #ff3277);
+}
+
+.actions {
+  flex-wrap: wrap;
+}
+
+.actions button {
+  flex: 1;
+}
