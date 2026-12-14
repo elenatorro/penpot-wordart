@@ -4,6 +4,7 @@ export type ShapeId =
   | 'arch-up'
   | 'arch-down'
   | 'circle'
+  | 'spiral'
   | 'wave'
   | 'slant-up'
   | 'slant-down'
@@ -30,7 +31,7 @@ export interface Curve {
   height: number;
 }
 
-type FollowId = 'arch-up' | 'arch-down' | 'circle' | 'wave' | 'slant-up' | 'slant-down';
+type FollowId = 'arch-up' | 'arch-down' | 'circle' | 'spiral' | 'wave' | 'slant-up' | 'slant-down';
 type EnvelopeId = Exclude<ShapeId, FollowId>;
 
 // An edge is a run of Bézier segments of equal width, given by their y values
@@ -63,6 +64,7 @@ export const SHAPES: { id: ShapeId; label: string; mode: Mode }[] = [
   { id: 'arch-up', label: 'Arch up', mode: 'follow' },
   { id: 'arch-down', label: 'Arch down', mode: 'follow' },
   { id: 'circle', label: 'Circle', mode: 'follow' },
+  { id: 'spiral', label: 'Spiral', mode: 'follow' },
   { id: 'wave', label: 'Wave', mode: 'follow' },
   { id: 'slant-up', label: 'Slant up', mode: 'follow' },
   { id: 'slant-down', label: 'Slant down', mode: 'follow' },
@@ -107,6 +109,38 @@ function circle({ x, y, width, height }: Box): Curve {
     width: 2 * (r + height),
     height: 2 * (r + height),
   };
+}
+
+// Archimedean spiral r = r0 + b·θ, going outward clockwise from the left,
+// just long enough for the text. Turns are one line apart, so glyphs don't
+// touch. The box holds the drawn part plus room for the glyphs.
+function spiral({ x, y, width, height }: Box): Curve {
+  const length = width * 1.1;
+  const b = height / (2 * Math.PI);
+  const r0 = height * 0.6;
+  const sweep = (Math.sqrt(r0 * r0 + 2 * b * length) - r0) / b;
+  const segments = Math.max(1, Math.ceil(sweep / (Math.PI / 2)));
+  const step = sweep / segments;
+  const point = (t: number) => {
+    const r = r0 + b * t;
+    const a = Math.PI + t;
+    const [cos, sin] = [Math.cos(a), Math.sin(a)];
+    return { x: r * cos, y: r * sin, dx: b * cos - r * sin, dy: b * sin + r * cos };
+  };
+  const samples = Array.from({ length: 64 }, (_, i) => point((i / 63) * sweep));
+  const minX = Math.min(...samples.map((p) => p.x)) - height;
+  const minY = Math.min(...samples.map((p) => p.y)) - height;
+  const maxX = Math.max(...samples.map((p) => p.x)) + height;
+  const maxY = Math.max(...samples.map((p) => p.y)) + height;
+  const at = (px: number, py: number) => `${n(x + px - minX)} ${n(y + py - minY)}`;
+  const k = step / 3;
+  const parts = [`M ${at(point(0).x, point(0).y)}`];
+  for (let i = 0; i < segments; i++) {
+    const a = point(i * step);
+    const z = point((i + 1) * step);
+    parts.push(`C ${at(a.x + a.dx * k, a.y + a.dy * k)} ${at(z.x - z.dx * k, z.y - z.dy * k)} ${at(z.x, z.y)}`);
+  }
+  return { d: parts.join(' '), mode: 'follow', width: maxX - minX, height: maxY - minY };
 }
 
 function wave({ x, y, width, height }: Box): Curve {
@@ -168,6 +202,8 @@ export function buildCurve(id: ShapeId, box: Box): Curve {
       return arch(box, false);
     case 'circle':
       return circle(box);
+    case 'spiral':
+      return spiral(box);
     case 'wave':
       return wave(box);
     case 'slant-up':

@@ -111,24 +111,29 @@ body {
 
 .tabs {
   display: flex;
-  gap: 4px;
-  padding: 2px;
-  border-radius: 6px;
-  background: var(--background-tertiary);
+  gap: 16px;
+  border-bottom: 1px solid var(--background-quaternary);
 }
 
 .tab {
-  flex: 1;
-  padding: 6px;
+  margin-bottom: -1px;
+  padding: 6px 2px;
   border: none;
-  border-radius: 4px;
-  background: transparent;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
   color: var(--foreground-secondary);
+  font-size: 13px;
+  text-transform: none;
   cursor: pointer;
 }
 
+.tab:hover {
+  color: var(--foreground-primary);
+}
+
 .tab[aria-selected='true'] {
-  background: var(--background-quaternary);
+  border-bottom-color: var(--accent-primary);
   color: var(--foreground-primary);
 }
 

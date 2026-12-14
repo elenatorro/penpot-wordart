@@ -117,7 +117,7 @@ function renderShapes(current: Settings) {
       tile(
         label,
         current.shape === id,
-        renderPreview({ ...current, shape: id }),
+        renderPreview({ ...current, shape: id }, true),
         () => {
           shape = id;
           update();
@@ -141,7 +141,7 @@ function update() {
   const follow = modeOf(s.shape) === 'follow';
   offsetFieldEl.hidden = flipFieldEl.hidden = !follow;
   offsetValueEl.textContent = `${Math.round(s.startOffset * 100)}%`;
-  previewEl.innerHTML = renderPreview(s);
+  previewEl.innerHTML = renderPreview(s, true);
   renderGallery(s);
   renderShapes(s);
 }

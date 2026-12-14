@@ -144,6 +144,7 @@ export const GALLERY: { shape: ShapeId; style: StyleId }[] = [
   { shape: 'arch-up', style: 'rainbow' },
   { shape: 'arch-down', style: 'gold' },
   { shape: 'circle', style: 'retro' },
+  { shape: 'spiral', style: 'neon' },
   { shape: 'wave', style: 'ocean' },
   { shape: 'slant-up', style: 'fire' },
   { shape: 'slant-down', style: 'neon' },

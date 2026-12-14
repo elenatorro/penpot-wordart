@@ -37,7 +37,12 @@ function strokeAttrs(stroke: Stroke | undefined): string {
   return `stroke="${stroke.strokeColor}" stroke-width="${(stroke.strokeWidth ?? 1) * 2}" stroke-linejoin="round" paint-order="stroke"`;
 }
 
-export function renderPreview(settings: Pick<Settings, 'text' | 'shape' | 'style' | 'startOffset'>): string {
+const GUIDE = `fill="none" stroke="#31efb8" stroke-width="1.5" stroke-dasharray="4 3" vector-effect="non-scaling-stroke"`;
+
+export function renderPreview(
+  settings: Pick<Settings, 'text' | 'shape' | 'style' | 'startOffset'>,
+  guide = false,
+): string {
   const id = `wa${++uid}`;
   const style = styleOf(settings.style);
   const text = settings.text.trim() || 'WordArt';
@@ -53,10 +58,11 @@ export function renderPreview(settings: Pick<Settings, 'text' | 'shape' | 'style
     `font-weight="${style.fontWeight}"`,
   ].join(' ');
 
+  const curve = buildCurve(settings.shape, { x: 0, y: 0, ...block });
+  const guidePath = guide ? `<path d="${curve.d}" ${GUIDE}/>` : '';
   let body: string;
   let { width, height } = block;
   if (mode === 'follow') {
-    const curve = buildCurve(settings.shape, { x: 0, y: 0, ...block });
     ({ width, height } = curve);
     body = `<path id="${id}p" d="${curve.d}" fill="none"/>
       <text font-size="${FONT_SIZE}" ${attrs}><textPath href="#${id}p" startOffset="${settings.startOffset * 100}%">${escape(text)}</textPath></text>`;
@@ -75,5 +81,5 @@ export function renderPreview(settings: Pick<Settings, 'text' | 'shape' | 'style
 
   const pad = 6;
   return `<svg viewBox="${-pad} ${-pad} ${width + 2 * pad} ${height + 2 * pad}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escape(text)}">
-    <defs>${fill.def}${filter}</defs>${body}</svg>`;
+    <defs>${fill.def}${filter}</defs>${body}${guidePath}</svg>`;
 }
