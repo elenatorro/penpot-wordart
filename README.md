@@ -30,3 +30,9 @@ Then open the plugin manager in Penpot and install
 `http://localhost:4420/manifest.json`.
 
 `npm run build` type-checks and writes the plugin to `dist/`.
+
+## Deploy
+
+Netlify builds the site from `netlify.toml` (`npm run build`, publishes
+`dist/`, Node 22). Install the deployed plugin in Penpot with
+`https://<site>.netlify.app/manifest.json`.
