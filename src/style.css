@@ -23,6 +23,7 @@ body {
 }
 
 .field[hidden],
+.panel[hidden],
 .checkbox[hidden] {
   display: none;
 }
@@ -106,4 +107,33 @@ body {
 
 .actions button {
   flex: 1;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 2px;
+  border-radius: 6px;
+  background: var(--background-tertiary);
+}
+
+.tab {
+  flex: 1;
+  padding: 6px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--foreground-secondary);
+  cursor: pointer;
+}
+
+.tab[aria-selected='true'] {
+  background: var(--background-quaternary);
+  color: var(--foreground-primary);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }

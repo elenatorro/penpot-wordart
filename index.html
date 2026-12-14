@@ -9,41 +9,50 @@
     <main class="app">
       <p id="unsupported" class="notice body-s" hidden></p>
 
-      <label class="field">
-        <span class="body-s">Text</span>
-        <input id="text" class="input" type="text" value="WordArt" />
-      </label>
-
-      <div class="field">
-        <span class="body-s">Gallery</span>
-        <div id="gallery" class="gallery"></div>
+      <div class="tabs" role="tablist">
+        <button id="tab-gallery" class="tab body-s" type="button" role="tab" aria-selected="true" aria-controls="panel-gallery">Gallery</button>
+        <button id="tab-shapes" class="tab body-s" type="button" role="tab" aria-selected="false" aria-controls="panel-shapes">Shapes</button>
       </div>
 
       <div class="row">
         <label class="field grow">
-          <span class="body-s">Shape</span>
-          <select id="shape" class="select"></select>
+          <span class="body-s">Text</span>
+          <input id="text" class="input" type="text" value="WordArt" />
         </label>
-        <label class="field grow">
-          <span class="body-s">Style</span>
-          <select id="style" class="select"></select>
-        </label>
-      </div>
-
-      <div class="row">
         <label class="field size">
           <span class="body-s">Font size</span>
           <input id="font-size" class="input" type="number" min="4" max="400" value="48" />
         </label>
-        <label id="offset-field" class="field grow">
-          <span class="body-s">Start offset <span id="offset-value"></span></span>
-          <input id="start-offset" type="range" min="0" max="1" step="0.01" value="0" />
-        </label>
-        <label id="flip-field" class="checkbox body-s">
-          <input id="flip" type="checkbox" />
-          Flip
-        </label>
       </div>
+
+      <section id="panel-gallery" class="panel" role="tabpanel" aria-labelledby="tab-gallery">
+        <div id="gallery" class="gallery"></div>
+      </section>
+
+      <section id="panel-shapes" class="panel" role="tabpanel" aria-labelledby="tab-shapes" hidden>
+        <div class="field">
+          <span class="body-s">Follow a curve</span>
+          <div id="shapes-follow" class="gallery"></div>
+        </div>
+        <div class="field">
+          <span class="body-s">Envelope</span>
+          <div id="shapes-envelope" class="gallery"></div>
+        </div>
+        <label class="field">
+          <span class="body-s">Style</span>
+          <select id="style" class="select"></select>
+        </label>
+        <div class="row">
+          <label id="offset-field" class="field grow">
+            <span class="body-s">Start offset <span id="offset-value"></span></span>
+            <input id="start-offset" type="range" min="0" max="1" step="0.01" value="0" />
+          </label>
+          <label id="flip-field" class="checkbox body-s">
+            <input id="flip" type="checkbox" />
+            Flip
+          </label>
+        </div>
+      </section>
 
       <div id="preview" class="preview"></div>
       <p id="error" class="error body-s" hidden></p>
