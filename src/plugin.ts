@@ -6,7 +6,7 @@ import { styleOf } from './styles';
 penpot.flags.naturalChildOrdering = true;
 penpot.flags.throwValidationErrors = true;
 
-penpot.ui.open('WordArt', '', { width: 360, height: 720 });
+penpot.ui.open('WordArt', '', { width: 360, height: 760 });
 
 function send(message: PluginMessage) {
   penpot.ui.sendMessage(message);
