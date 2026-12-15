@@ -111,14 +111,20 @@ function circle({ x, y, width, height }: Box): Curve {
   };
 }
 
-// Archimedean spiral r = r0 + b·θ, going outward clockwise from the left,
-// just long enough for the text. Turns are one line apart, so glyphs don't
-// touch. The box holds the drawn part plus room for the glyphs.
+// Archimedean spiral r = r0 + b·θ, going outward clockwise from the left.
+// It makes at least SPIRAL_TURNS turns, more when the text is longer. Turns
+// are one line apart, so glyphs don't touch. The box holds the drawn part
+// plus room for the glyphs.
+const SPIRAL_TURNS = 2.75;
+const SPIRAL_MIN_SWEEP = SPIRAL_TURNS * 2 * Math.PI;
+
+const spiralLength = (r0: number, b: number, sweep: number) => r0 * sweep + (b * sweep * sweep) / 2;
+
 function spiral({ x, y, width, height }: Box): Curve {
   const length = width * 1.1;
   const b = height / (2 * Math.PI);
-  const r0 = height * 0.6;
-  const sweep = (Math.sqrt(r0 * r0 + 2 * b * length) - r0) / b;
+  const r0 = height;
+  const sweep = Math.max(SPIRAL_MIN_SWEEP, (Math.sqrt(r0 * r0 + 2 * b * length) - r0) / b);
   const segments = Math.max(1, Math.ceil(sweep / (Math.PI / 2)));
   const step = sweep / segments;
   const point = (t: number) => {
@@ -194,6 +200,29 @@ export function envelopeY(id: ShapeId, side: 'top' | 'bottom', u: number): numbe
   return bernstein(edge[i], u * edge.length - i);
 }
 
+// The same curve walked from its end, as Penpot's flip does. Takes one
+// subpath of absolute M, L, C and A commands, as the curves here are.
+export function reversePath(d: string): string {
+  const tokens = d.trim().split(/\s+/);
+  const segments: { cmd: string; args: string[]; from: string[] }[] = [];
+  let pen: string[] = [];
+  for (let i = 0; i < tokens.length; ) {
+    const cmd = tokens[i++];
+    const size = { M: 2, L: 2, C: 6, A: 7 }[cmd] ?? 0;
+    const args = tokens.slice(i, i + size);
+    i += size;
+    if (cmd !== 'M') segments.push({ cmd, args, from: pen });
+    pen = args.slice(-2);
+  }
+  const parts = [`M ${pen.join(' ')}`];
+  for (const { cmd, args, from } of segments.reverse()) {
+    if (cmd === 'C') parts.push(`C ${args[2]} ${args[3]} ${args[0]} ${args[1]} ${from.join(' ')}`);
+    else if (cmd === 'A') parts.push(`A ${args.slice(0, 4).join(' ')} ${args[4] === '1' ? 0 : 1} ${from.join(' ')}`);
+    else parts.push(`${cmd} ${from.join(' ')}`);
+  }
+  return parts.join(' ');
+}
+
 export function buildCurve(id: ShapeId, box: Box): Curve {
   switch (id) {
     case 'arch-up':
@@ -224,6 +253,15 @@ export function buildCurve(id: ShapeId, box: Box): Curve {
 
 // The text block a curve is built for: an estimate of the flat text size.
 // Envelopes stretch the glyphs, so they get a taller block.
+// Repeats a short text until it fills the shortest spiral.
+export function fillSpiral(text: string, fontSize: number): string {
+  const { height } = textBlock(text, fontSize, 'follow');
+  const length = spiralLength(height, height / (2 * Math.PI), SPIRAL_MIN_SWEEP);
+  const chars = length / 1.1 / (fontSize * 0.6);
+  const times = Math.max(1, Math.round((chars + 1) / (text.length + 1)));
+  return Array(times).fill(text).join(' ');
+}
+
 export function textBlock(text: string, fontSize: number, mode: Mode) {
   return {
     width: Math.max(1, text.length) * fontSize * 0.6,

@@ -100,7 +100,7 @@ function renderGallery(current: Settings) {
       tile(
         `${SHAPES.find((s) => s.id === id)?.label} · ${STYLES.find((s) => s.id === style)?.label}`,
         current.shape === id && current.style === style,
-        renderPreview({ text: current.text, shape: id, style, startOffset: 0 }),
+        renderPreview({ text: current.text, shape: id, style, startOffset: 0, flip: false, fontSize: current.fontSize }),
         () => {
           shape = id;
           styleEl.value = style;
@@ -141,6 +141,7 @@ function update() {
   const follow = modeOf(s.shape) === 'follow';
   offsetFieldEl.hidden = flipFieldEl.hidden = !follow;
   offsetValueEl.textContent = `${Math.round(s.startOffset * 100)}%`;
+  offsetEl.style.setProperty('--fill', `${s.startOffset * 100}%`);
   previewEl.innerHTML = renderPreview(s, true);
   renderGallery(s);
   renderShapes(s);

@@ -17,7 +17,7 @@
       <div class="row">
         <label class="field grow">
           <span class="body-s">Text</span>
-          <input id="text" class="input" type="text" value="WordArt" />
+          <input id="text" class="input" type="text" value="Penpot" />
         </label>
         <label class="field size">
           <span class="body-s">Font size</span>
@@ -44,11 +44,11 @@
         </label>
         <div class="row">
           <label id="offset-field" class="field grow">
-            <span class="body-s">Start offset <span id="offset-value"></span></span>
-            <input id="start-offset" type="range" min="0" max="1" step="0.01" value="0" />
+            <span class="body-s range-label">Start offset <span id="offset-value"></span></span>
+            <input id="start-offset" class="range" type="range" min="0" max="1" step="0.01" value="0" />
           </label>
           <label id="flip-field" class="checkbox body-s">
-            <input id="flip" type="checkbox" />
+            <input id="flip" class="switch" type="checkbox" role="switch" />
             Flip
           </label>
         </div>

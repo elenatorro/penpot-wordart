@@ -1,6 +1,6 @@
 import type { Shape, Text } from '@penpot/plugin-types';
 import { DATA_KEY, type PluginMessage, type Settings, type StoredSettings, type UIMessage } from './model';
-import { buildCurve, modeOf, textBlock } from './shapes';
+import { buildCurve, fillSpiral, modeOf, textBlock } from './shapes';
 import { styleOf } from './styles';
 
 penpot.flags.naturalChildOrdering = true;
@@ -66,7 +66,8 @@ function layOnCurve(text: Text, settings: Settings, base: StoredSettings['base']
 }
 
 function insert(settings: Settings) {
-  const content = settings.text.trim() || 'WordArt';
+  const word = settings.text.trim() || 'Penpot';
+  const content = settings.shape === 'spiral' ? fillSpiral(word, settings.fontSize) : word;
   const text = penpot.createText(content);
   if (!text) throw new Error('Penpot could not create the text');
 
@@ -74,7 +75,7 @@ function insert(settings: Settings) {
   const parent = penpot.selection.length === 1 && first?.type === 'board' ? first : penpot.root;
   if (parent && 'appendChild' in parent) parent.appendChild(text);
 
-  text.name = content;
+  text.name = word;
   applyStyle(text, settings);
 
   const base = textBlock(content, settings.fontSize, modeOf(settings.shape));
@@ -82,7 +83,7 @@ function insert(settings: Settings) {
   const center = penpot.viewport.center;
   text.x = Math.round(center.x - width / 2);
   text.y = Math.round(center.y - height / 2);
-  layOnCurve(text, { ...settings, text: content }, base);
+  layOnCurve(text, { ...settings, text: word }, base);
   penpot.selection = [text];
 }
 
@@ -96,7 +97,7 @@ function apply(settings: Settings) {
     const scale = Number.isFinite(oldSize) && oldSize > 0 ? settings.fontSize / oldSize : 1;
     const base = { width: flat.width * scale, height: flat.height * scale };
     applyStyle(text, settings);
-    layOnCurve(text, { ...settings, text: text.characters }, base);
+    layOnCurve(text, { ...settings, text: stored?.text ?? text.characters }, base);
   }
 }
 

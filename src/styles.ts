@@ -61,7 +61,7 @@ export const STYLES: WordArtStyle[] = [
     fontFamily: 'Work Sans',
     fontWeight: '700',
     fills: [gradient(['#ff3b30', '#ff9500', '#ffcc00', '#34c759', '#007aff', '#af52de'], false)],
-    strokes: [outer('#1c1c1e', 1)],
+    strokes: [outer('#1c1c1e', 0.5)],
     shadows: [drop('#000000', 2, 2, 2, 0.35)],
   },
   {
@@ -70,7 +70,7 @@ export const STYLES: WordArtStyle[] = [
     fontFamily: 'Source Sans Pro',
     fontWeight: '700',
     fills: [gradient(['#fff4b0', '#e2b33c', '#8a5a00'])],
-    strokes: [outer('#4a2f00', 1.5)],
+    strokes: [outer('#4a2f00', 0.75)],
     shadows: [drop('#4a2f00', 3, 3, 0, 0.6)],
   },
   {
@@ -79,7 +79,7 @@ export const STYLES: WordArtStyle[] = [
     fontFamily: 'Work Sans',
     fontWeight: '700',
     fills: [gradient(['#a8edff', '#1e88e5', '#0d2c6b'])],
-    strokes: [outer('#ffffff', 2)],
+    strokes: [outer('#ffffff', 1)],
     shadows: [drop('#0d2c6b', 0, 4, 6, 0.5)],
   },
   {
@@ -88,7 +88,7 @@ export const STYLES: WordArtStyle[] = [
     fontFamily: 'Source Sans Pro',
     fontWeight: '700',
     fills: [gradient(['#ffe259', '#ff7b00', '#c40000'])],
-    strokes: [outer('#5c0000', 1.5)],
+    strokes: [outer('#5c0000', 0.75)],
     shadows: [drop('#ff3d00', 0, 0, 8, 0.6)],
   },
   {
@@ -97,7 +97,7 @@ export const STYLES: WordArtStyle[] = [
     fontFamily: 'Work Sans',
     fontWeight: '400',
     fills: [solid('#ffffff')],
-    strokes: [outer('#ff2bd6', 2)],
+    strokes: [outer('#ff2bd6', 1)],
     shadows: [drop('#ff2bd6', 0, 0, 10)],
   },
   {
@@ -106,7 +106,7 @@ export const STYLES: WordArtStyle[] = [
     fontFamily: 'Work Sans',
     fontWeight: '700',
     fills: [solid('#ff5e5b')],
-    strokes: [outer('#2b2d42', 1.5)],
+    strokes: [outer('#2b2d42', 0.75)],
     shadows: [drop('#2b2d42', 4, 4, 0)],
   },
   {
@@ -115,7 +115,7 @@ export const STYLES: WordArtStyle[] = [
     fontFamily: 'Source Sans Pro',
     fontWeight: '700',
     fills: [gradient(['#ffffff', '#9ea7b3', '#ffffff', '#4b5563', '#d1d5db'])],
-    strokes: [outer('#374151', 1)],
+    strokes: [outer('#374151', 0.5)],
     shadows: [drop('#000000', 1, 2, 3, 0.4)],
   },
   {
@@ -124,7 +124,7 @@ export const STYLES: WordArtStyle[] = [
     fontFamily: 'Work Sans',
     fontWeight: '700',
     fills: [solid('#ffffff')],
-    strokes: [outer('#111111', 2)],
+    strokes: [outer('#111111', 1)],
     shadows: [],
   },
   {
@@ -144,7 +144,7 @@ export const GALLERY: { shape: ShapeId; style: StyleId }[] = [
   { shape: 'arch-up', style: 'rainbow' },
   { shape: 'arch-down', style: 'gold' },
   { shape: 'circle', style: 'retro' },
-  { shape: 'spiral', style: 'neon' },
+  { shape: 'spiral', style: 'rainbow' },
   { shape: 'wave', style: 'ocean' },
   { shape: 'slant-up', style: 'fire' },
   { shape: 'slant-down', style: 'neon' },
